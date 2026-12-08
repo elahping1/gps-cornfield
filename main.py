@@ -1,6 +1,7 @@
 """The GPS Has No Idea Where You Are — make.fun entry.
 
-Writes one funny line to /output/entry.txt.
+Writes one funny line to /output/entry.txt: the GPS announces, with total
+confidence, that the driver has arrived — at a cornfield.
 Python 3.13 standard library only. No network, no input, no randomness.
 """
 
@@ -13,10 +14,15 @@ LINE = (
 )
 
 
+def entry_text():
+    """The one line the GPS says, exactly as it is written to the file."""
+    return LINE
+
+
 def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(entry_text())
 
 
 if __name__ == "__main__":
